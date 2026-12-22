@@ -1,0 +1,122 @@
+// The icon list, the same on the site and in the editor. Sizes are in em, so
+// everything follows the list's font size, and colors are tints of its text
+// color until the user chooses one.
+
+.wp-block-list.doil-list {
+	--doil-box: var(--doil-size, 1.25em);
+	display: flex;
+	flex-direction: column;
+	gap: var(--doil-space, 0.5em);
+	padding-inline-start: 0;
+	list-style: none;
+
+	&.doil-circle,
+	&.doil-rounded,
+	&.doil-square {
+		--doil-box: calc(var(--doil-size, 1.25em) * 2);
+		--doil-fill: var(--doil-background, color-mix(in srgb, currentcolor 12%, transparent));
+	}
+
+	&.doil-circle {
+		--doil-radius: 50%;
+	}
+
+	&.doil-rounded {
+		--doil-radius: 0.5em;
+	}
+
+	&.doil-row {
+		flex-flow: row wrap;
+		gap: var(--doil-space, 0.5em) calc(var(--doil-space, 0.5em) + 1em);
+	}
+
+	// As many columns as fit, up to the chosen number.
+	&.doil-columns {
+		--doil-share: calc((100% - (var(--doil-columns, 2) - 1) * var(--doil-space, 0.5em)) / var(--doil-columns, 2));
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13em, var(--doil-share))), 1fr));
+	}
+
+	&.doil-lines {
+		gap: 0;
+
+		> li {
+			padding-block: var(--doil-space, 0.75em);
+		}
+
+		> li + li {
+			border-block-start: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+		}
+	}
+
+	&.doil-cards > li {
+		padding: 1.25em;
+		border: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+		border-radius: 0.5em;
+	}
+
+	> li {
+		margin-block: 0;
+	}
+}
+
+// A list inside an item starts below its text.
+.wp-block-list.doil-list .doil-list {
+	--doil-space: initial;
+	margin-block: 0.5em 0;
+}
+
+// On the site: the icon, then the text.
+.doil-list > li:has(> .doil-icon) {
+	display: flex;
+	gap: var(--doil-gap, 0.6em);
+	align-items: flex-start;
+}
+
+.doil-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--doil-box);
+	height: var(--doil-box);
+	// The middle of the icon and of the first line of text are level.
+	margin-block-start: max(0px, (1lh - var(--doil-box)) / 2);
+	border-radius: var(--doil-radius, 0);
+	background: var(--doil-fill, none);
+	color: var(--doil-color, currentcolor);
+
+	svg {
+		display: block;
+		width: var(--doil-size, 1.25em);
+		height: var(--doil-size, 1.25em);
+		fill: currentcolor;
+	}
+}
+
+.doil-text {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-block-start: max(0px, (var(--doil-box) - 1lh) / 2);
+	overflow-wrap: break-word;
+}
+
+.doil-row > li > .doil-text {
+	flex-grow: 0;
+	flex-shrink: 1;
+}
+
+// An item that is one link: the icon is part of it.
+.doil-linked {
+	position: relative;
+
+	> .doil-text > a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+}
+
+.doil-list:not(.doil-cards, .doil-lines) > .doil-linked {
+	align-self: flex-start;
+	justify-self: start;
+}

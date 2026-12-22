@@ -1,0 +1,103 @@
+// In the canvas the icon is drawn with CSS only, so WordPress's own list and
+// its text fields stay as they are.
+.doil-list > li.block-editor-block-list__block {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: var(--doil-gap, 0.6em);
+
+	// The box behind the icon.
+	&::before {
+		content: "";
+		grid-area: 1 / 1;
+		width: var(--doil-box);
+		height: var(--doil-box);
+		margin-block-start: max(0px, (1lh - var(--doil-box)) / 2);
+		border-radius: var(--doil-radius, 0);
+		background: var(--doil-fill, none);
+	}
+
+	// The text. In previews of a design it has no class name.
+	> :first-child {
+		position: relative;
+		grid-column: 2;
+		margin-block-start: max(0px, (var(--doil-box) - 1lh) / 2);
+
+		// The icon, placed from the text: the item can have its own padding.
+		&::before {
+			content: "";
+			position: absolute;
+			inset-block-start: calc((1lh - var(--doil-size, 1.25em)) / 2);
+			inset-inline-start: calc((var(--doil-box) + var(--doil-size, 1.25em)) / -2 - var(--doil-gap, 0.6em));
+			width: var(--doil-size, 1.25em);
+			height: var(--doil-size, 1.25em);
+			background: var(--doil-color, currentcolor);
+			// Nothing to see until the icons have loaded.
+			mask: var(--doil-icon, linear-gradient(transparent, transparent)) center / contain no-repeat;
+			pointer-events: none;
+		}
+	}
+
+	> .block-editor-block-list__block {
+		grid-column: 2;
+	}
+}
+
+// The panel.
+.doil-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.doil-choose {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.doil-icon-image {
+	display: inline-flex;
+
+	svg {
+		width: 24px;
+		height: 24px;
+		fill: currentcolor;
+	}
+}
+
+.doil-choose .doil-icon-image {
+	margin-inline-end: 8px;
+}
+
+.doil-picker {
+	width: 264px;
+}
+
+.doil-picker__grid {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 4px;
+	margin-top: 12px;
+
+	.components-button {
+		justify-content: center;
+		padding: 0;
+	}
+}
+
+.doil-picker__message {
+	margin: 12px 0 0;
+}
+
+.doil-colors.components-panel__body {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+// The design window: a grid of pattern previews, like core's Query Loop.
+.doil-designs .block-editor-block-patterns-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 24px;
+}

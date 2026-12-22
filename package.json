@@ -1,0 +1,30 @@
+{
+	"name": "icon-list",
+	"version": "1.0.0",
+	"description": "Icons for the WordPress List block, with ready-made designs.",
+	"author": "DesignOrbital",
+	"license": "GPL-3.0-or-later",
+	"private": true,
+	"scripts": {
+		"prebuild": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\"",
+		"build": "wp-scripts build",
+		"postbuild": "node bin/add-abspath-guard.js",
+		"start": "wp-scripts start"
+	},
+	"dependencies": {
+		"@wordpress/api-fetch": "^8.3.0",
+		"@wordpress/block-editor": "^20.2.0",
+		"@wordpress/blocks": "^17.3.0",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/compose": "^9.3.0",
+		"@wordpress/core-data": "^9.3.0",
+		"@wordpress/data": "^11.3.0",
+		"@wordpress/element": "^10.3.0",
+		"@wordpress/hooks": "^5.3.0",
+		"@wordpress/i18n": "^7.3.0",
+		"@wordpress/icons": "^21.1.0"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^37.3.0"
+	}
+}

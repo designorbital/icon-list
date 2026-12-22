@@ -1,0 +1,286 @@
+// Settings → Icon List: the sidebar, then the screens.
+
+.doil-admin-page {
+
+	#wpcontent {
+		padding-inline-start: 0;
+	}
+
+	#wpfooter {
+		display: none;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+	}
+}
+
+.doil-app {
+	display: flex;
+	min-height: calc(100vh - 32px);
+	background: #f6f7f7;
+	font-size: 13px;
+}
+
+/* Sidebar */
+.doil-app__sidebar {
+	position: sticky;
+	top: 32px;
+	display: flex;
+	flex: 0 0 232px;
+	flex-direction: column;
+	gap: 16px;
+	height: calc(100vh - 32px);
+	padding: 16px 12px;
+	border-inline-end: 1px solid #e0e0e0;
+	background: #fff;
+	box-sizing: border-box;
+	transition: flex-basis 0.2s;
+
+	nav {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 16px;
+		min-height: 0;
+		overflow-y: auto;
+	}
+}
+
+.doil-app__nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.doil-app__nav-heading {
+	margin: 0 0 4px;
+	padding: 0 10px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.doil-app__brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	padding: 0 10px;
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.doil-app__link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 40px;
+	padding: 0 10px;
+	border-radius: 6px;
+	color: #1e1e1e;
+	fill: currentcolor;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.15s;
+
+	svg {
+		flex-shrink: 0;
+	}
+
+	&:hover,
+	&:focus {
+		background: rgba(0, 0, 0, 0.05);
+		color: #1e1e1e;
+	}
+
+	&:focus {
+		outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: -2px;
+		box-shadow: none;
+	}
+
+	&[aria-current="page"] {
+		background: var(--wp-admin-theme-color, #3858e9);
+		color: #fff;
+	}
+}
+
+.doil-app__collapse.components-button {
+	align-self: flex-end;
+}
+
+.doil-app.is-collapsed {
+
+	.doil-app__sidebar {
+		flex-basis: 68px;
+	}
+
+	.doil-app__brand,
+	.doil-app__nav-heading,
+	.doil-app__link-label {
+		display: none;
+	}
+
+	.doil-app__nav-group + .doil-app__nav-group {
+		padding-top: 12px;
+		border-top: 1px solid #e0e0e0;
+	}
+
+	.doil-app__collapse.components-button {
+		align-self: center;
+	}
+
+	.doil-app__link {
+		justify-content: center;
+		padding: 0;
+	}
+}
+
+/* Screens */
+.doil-loading {
+	padding: 24px;
+}
+
+.doil-app__content {
+	flex: 1;
+	min-width: 0;
+	padding: 32px 40px 48px;
+	box-sizing: border-box;
+}
+
+.doil-app__header {
+	margin-bottom: 24px;
+
+	h1 {
+		margin: 0;
+		padding: 0;
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	p {
+		margin: 6px 0 0;
+		color: #646970;
+		font-size: 14px;
+	}
+}
+
+.doil-card {
+	display: grid;
+	gap: 16px;
+	align-content: start;
+	justify-items: start;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+
+	> * {
+		margin: 0;
+	}
+
+	h2 {
+		font-size: 16px;
+		line-height: 1.4;
+	}
+
+	ol {
+		margin-inline-start: 18px;
+	}
+}
+
+.doil-card [role="status"]:empty {
+	display: none;
+}
+
+.doil-welcome {
+
+	h2 {
+		font-size: 18px;
+	}
+
+	p {
+		max-width: 60ch;
+		margin-top: -8px;
+		color: #646970;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+}
+
+.doil-welcome__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+	color: #646970;
+}
+
+.doil-columns,
+.doil-help-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+	gap: 24px;
+}
+
+.doil-columns,
+.doil-help-cards {
+	margin-top: 24px;
+}
+
+.doil-help-cards h2 {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+
+	svg {
+		flex-shrink: 0;
+		color: var(--wp-admin-theme-color, #3858e9);
+		fill: currentcolor;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.doil-app {
+		min-height: calc(100vh - 46px);
+	}
+
+	// Always compact here, to leave room for the content.
+	.doil-app .doil-app__sidebar {
+		top: 46px;
+		flex-basis: 56px;
+		height: calc(100vh - 46px);
+		padding: 12px 8px;
+	}
+
+	.doil-app .doil-app__brand,
+	.doil-app .doil-app__nav-heading,
+	.doil-app .doil-app__link-label,
+	.doil-app .doil-app__collapse {
+		display: none;
+	}
+
+	.doil-app .doil-app__link {
+		justify-content: center;
+		padding: 0;
+	}
+
+	.doil-app__content {
+		padding: 20px 16px 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.doil-app__sidebar,
+	.doil-app__link {
+		transition: none;
+	}
+}
