@@ -30,7 +30,6 @@ import IconPicker, { IconImage } from './icon-picker';
 import { ItemPanel, ListPanel } from './panels';
 import {
 	clean,
-	DEFAULT_ICON,
 	getListProps,
 	ITEM,
 	LIST,
@@ -60,7 +59,7 @@ addFilter(
 // An empty setting shows Choose and Start blank first.
 registerBlockVariation( LIST, {
 	name: 'icon-list',
-	title: __( 'Icon List', 'icon-list' ),
+	title: __( 'Icon List (DesignOrbital)', 'icon-list' ),
 	description: __(
 		'A list with icons: check lists, contact details, features and more.',
 		'icon-list'
@@ -76,13 +75,19 @@ registerBlockVariation( LIST, {
 	attributes: { doilList: {} },
 	scope: [ 'inserter' ],
 	isActive: ( { doilList } ) => !! doilList,
+	// The preview starts from the empty setting above, so the look comes from
+	// the class names and each item's own icon.
 	example: {
-		attributes: { doilList: { icon: DEFAULT_ICON } },
+		viewportWidth: 400,
+		attributes: { className: 'doil-list doil-circle' },
 		innerBlocks: [
-			__( 'Free delivery', 'icon-list' ),
-			__( 'Easy returns', 'icon-list' ),
-			__( 'Friendly help', 'icon-list' ),
-		].map( ( content ) => ( { name: ITEM, attributes: { content } } ) ),
+			[ __( 'Free delivery', 'icon-list' ), 'core/cart' ],
+			[ __( 'Easy returns', 'icon-list' ), 'core/receipt' ],
+			[ __( 'Friendly help', 'icon-list' ), 'core/comment' ],
+		].map( ( [ content, icon ] ) => ( {
+			name: ITEM,
+			attributes: { content, doilItem: { icon } },
+		} ) ),
 	},
 } );
 

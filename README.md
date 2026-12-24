@@ -6,6 +6,8 @@ Add icons to the WordPress List block: check lists, contact details and features
 
 **[Download the plugin](https://wordpress.org/plugins/icon-list/)** from WordPress.org, or search for "Icon List" under **Plugins → Add New Plugin**. Please do not use "Code → Download ZIP": its folder has the wrong name.
 
+[Live Preview](https://plugins.designorbital.com/icon-list-plugin/) | [Documentation](https://designorbital.com/wordpress-doc/how-to-use-icon-list-block/) | [Free Themes](https://designorbital.com/theme-price/free/) | [More Free Blocks](https://wordpress.org/plugins/designorbital-starter-blocks/) | [GitHub](https://github.com/designorbital/icon-list)
+
 Icon List puts icons in front of your list items. It works with WordPress's own **List** block, so you type, press Enter, add links and use bold text as you always do.
 
 * **Six ready-made designs**: check list, contact details, icons in circles, lines between items, in a row, and cards in columns. Or start blank.
@@ -26,8 +28,6 @@ This plugin does not collect any data, set cookies, or connect to external servi
 3. Click the icon button in an item's toolbar to change its icon.
 4. Select the whole list to change its layout, colors and sizes, or use **Change design** in its toolbar.
 
-[See the live demo](https://plugins.designorbital.com/icon-list-plugin/) or [read the guide](https://designorbital.com/wordpress-doc/how-to-use-icon-list-block/).
-
 ### Do you use the old Icon List widget?
 
 Widgets made with version 0.6 or earlier keep working and look the same. For new lists, use the block.
@@ -36,15 +36,12 @@ Widgets made with version 0.6 or earlier keep working and look the same. For new
 
 [DesignOrbital Starter Blocks](https://wordpress.org/plugins/designorbital-starter-blocks/) adds more free blocks, such as a slider, counters and a countdown.
 
-### Source code
-
-The readable source of the built files is in the `src` folder. Build it with `npm install` and `npm run build`.
-
 ## Installation
 
 1. In your dashboard, go to **Plugins → Add New Plugin** and search for "Icon List".
 2. Install and activate the plugin.
-3. Edit a page and add the **Icon List** block.
+3. The Icon List page opens, with the first steps. You find it later under **Settings → Icon List**.
+4. Edit a page and add the **Icon List** block.
 
 ## Frequently Asked Questions
 
@@ -88,7 +85,36 @@ The block shows every icon in WordPress's icon library. Icons that a developer a
 
 ![The layout, icon and color settings of a list.](.github/assets/screenshot-4.png)
 
+## Source code
+
+The full source code of this plugin is public: see [Icon List on GitHub](https://github.com/designorbital/icon-list). The scripts and styles in the plugin's `build` folder are the minified version of it.
+
+To build the plugin yourself:
+
+1. Install [Node.js](https://nodejs.org/) 24.15 or later.
+2. Download the source code from [GitHub](https://github.com/designorbital/icon-list).
+3. In its folder, run `npm install`, then `npm run build`.
+
+The built files are written to the `build` folder.
+
+### Help us improve it
+
+Are you a developer? We would love your help to make this plugin better for everyone.
+
+* Found a bug or have an idea? [Open an issue on GitHub](https://github.com/designorbital/icon-list/issues).
+* Want to fix or improve something? [Send a pull request](https://github.com/designorbital/icon-list/pulls). For a bigger change, please open an issue first, so we can talk about it.
+
+We read every issue and pull request, and the changes we accept go into the next version.
+
 ## Changelog
+
+### 1.0.1 - 2026-12-24
+
+* New: Get started and Blocks screens under Settings → Icon List, and a clearer Dashboard. The page opens after you activate the plugin.
+* New: After two weeks, a small notice asks administrators for a review. One click closes it for good.
+* Improved: Icon List shows “(DesignOrbital)” after its name in the editor, so you can tell it from similar blocks of other plugins.
+* Fixed: The preview of Icon List in the inserter shows its icons, not plain bullets.
+* Improved: The readable source code is now [on GitHub](https://github.com/designorbital/icon-list), so the plugin is smaller.
 
 ### 1.0.0
 
@@ -108,6 +134,9 @@ The block shows every icon in WordPress's icon library. Icons that a developer a
 * Update: Readme file updated.
 
 ## Upgrade Notice
+
+### 1.0.1
+A page to get started and a clearer Dashboard. Your lists and widgets stay as they are.
 
 ### 1.0.0
 Icon List comes to the block editor. Your existing widgets keep working.

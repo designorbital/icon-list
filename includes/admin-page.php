@@ -1,7 +1,7 @@
 <?php
 /**
- * Settings → Icon List: the plugin's admin page, with its Dashboard and Settings
- * screens.
+ * Settings → Icon List: the plugin's admin page. Its screens are in
+ * src/admin/index.js.
  *
  * @package IconList
  */
@@ -24,34 +24,16 @@ function doil_add_admin_page() {
 
 	if ( $hook ) {
 		add_action( 'admin_print_scripts-' . $hook, 'doil_enqueue_admin_page' );
-		add_action( 'load-' . $hook, 'doil_prepare_admin_page' );
 	}
 }
 add_action( 'admin_menu', 'doil_add_admin_page' );
-
-/**
- * Hooks up what only this page needs.
- */
-function doil_prepare_admin_page() {
-	add_filter( 'admin_body_class', 'doil_admin_body_class' );
-}
-
-/**
- * Marks the page so its styles can adjust the wp-admin layout.
- *
- * @param string $classes Body classes.
- * @return string Body classes.
- */
-function doil_admin_body_class( $classes ) {
-	return $classes . ' doil-admin-page';
-}
 
 /**
  * Prints the element the page is drawn into by build/admin/index.js.
  */
 function doil_render_admin_page() {
 	printf(
-		'<div id="doil-admin"><p class="doil-loading">%s</p></div>',
+		'<div id="doil-settings"><p class="doil-loading">%s</p></div>',
 		esc_html__( 'Loading…', 'icon-list' )
 	);
 }
@@ -70,6 +52,7 @@ function doil_enqueue_admin_page() {
 	$data  = array(
 		'version'          => DOIL_VERSION,
 		'links'            => doil_get_links(),
+		'blocks'           => doil_get_block_cards(),
 		'newPageUrl'       => admin_url( 'post-new.php?post_type=page' ),
 		'hasStarterBlocks' => defined( 'DOSB_VERSION' ),
 		'fontAwesome'      => doil_loads_font_awesome(),
@@ -97,7 +80,7 @@ function doil_plugin_action_links( $links ) {
 		$links,
 		sprintf(
 			'<a href="%1$s">%2$s</a>',
-			esc_url( admin_url( 'options-general.php?page=' . DOIL_ADMIN_PAGE ) ),
+			esc_url( admin_url( 'options-general.php?page=' . DOIL_ADMIN_PAGE . '#/get-started' ) ),
 			esc_html__( 'Get started', 'icon-list' )
 		)
 	);

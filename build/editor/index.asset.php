@@ -16,5 +16,5 @@ return array(
 		'wp-i18n',
 		'wp-primitives'
 	),
-	'version' => '7fc83157fd8b91dda1d8'
+	'version' => 'c0001a2919846a78c3d6'
 );

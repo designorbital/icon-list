@@ -1,5 +1,5 @@
 /**
- * The Dashboard screen: the first steps and help.
+ * The Dashboard screen: the first step, what the plugin offers, and help.
  */
 
 /**
@@ -7,47 +7,76 @@
  */
 import { Button, ExternalLink } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
-import { blockDefault, Icon, lifesaver, page, seen } from '@wordpress/icons';
+import {
+	Icon,
+	lifesaver,
+	page,
+	seen,
+	starEmpty as star,
+} from '@wordpress/icons';
 
-const data = window.doilAdmin;
+/**
+ * The help cards. A card without a link is left out.
+ *
+ * @return {Element} Cards.
+ */
+function HelpCards() {
+	const { docs, preview, contact, review } = window.doilAdmin.links;
+	const cards = [
+		{
+			href: docs,
+			icon: page,
+			title: __( 'Documentation', 'icon-list' ),
+			text: __(
+				'Step-by-step help with lists and designs.',
+				'icon-list'
+			),
+			link: __( 'Read the docs', 'icon-list' ),
+		},
+		{
+			href: preview,
+			icon: seen,
+			title: __( 'Live Preview', 'icon-list' ),
+			text: __( 'See every design before you use it.', 'icon-list' ),
+			link: __( 'View the designs', 'icon-list' ),
+		},
+		{
+			href: contact,
+			icon: lifesaver,
+			title: __( 'Need help?', 'icon-list' ),
+			text: __(
+				'Questions, or something not working? Send us a message.',
+				'icon-list'
+			),
+			link: __( 'Contact us', 'icon-list' ),
+		},
+		{
+			href: review,
+			icon: star,
+			title: __( 'Enjoying the plugin?', 'icon-list' ),
+			text: __(
+				'An honest review helps other people find it and helps us improve it.',
+				'icon-list'
+			),
+			link: __( 'Write a review', 'icon-list' ),
+		},
+	].filter( ( { href } ) => href );
 
-// A card without a link is left out.
-const HELP = [
-	{
-		href: data.links.docs,
-		icon: page,
-		title: __( 'Documentation', 'icon-list' ),
-		text: __( 'Step-by-step help with lists and designs.', 'icon-list' ),
-		link: __( 'Read the docs', 'icon-list' ),
-	},
-	{
-		href: data.links.preview,
-		icon: seen,
-		title: __( 'Live Preview', 'icon-list' ),
-		text: __( 'See every design before you use it.', 'icon-list' ),
-		link: __( 'View the designs', 'icon-list' ),
-	},
-	{
-		href: data.links.contact,
-		icon: lifesaver,
-		title: __( 'Need help?', 'icon-list' ),
-		text: __(
-			'Questions, or something not working? Send us a message.',
-			'icon-list'
-		),
-		link: __( 'Contact us', 'icon-list' ),
-	},
-	{
-		href: data.hasStarterBlocks ? '' : data.links.starterBlocks,
-		icon: blockDefault,
-		title: __( 'More free blocks', 'icon-list' ),
-		text: __(
-			'DesignOrbital Starter Blocks adds sliders, counters, a countdown and more.',
-			'icon-list'
-		),
-		link: __( 'See Starter Blocks', 'icon-list' ),
-	},
-].filter( ( { href } ) => href );
+	return (
+		<div className="doil-help-cards">
+			{ cards.map( ( { href, icon, title, text, link } ) => (
+				<section key={ title } className="doil-card">
+					<h2>
+						<Icon icon={ icon } size={ 24 } />
+						{ title }
+					</h2>
+					<p>{ text }</p>
+					<ExternalLink href={ href }>{ link }</ExternalLink>
+				</section>
+			) ) }
+		</div>
+	);
+}
 
 /**
  * The Dashboard screen.
@@ -55,98 +84,56 @@ const HELP = [
  * @return {Element} Screen.
  */
 export default function Dashboard() {
+	const { version, links, hasStarterBlocks } = window.doilAdmin;
+
 	return (
 		<>
 			<header className="doil-app__header">
 				<h1>{ __( 'Dashboard', 'icon-list' ) }</h1>
 			</header>
-			<section className="doil-card doil-welcome">
-				<h2>{ __( 'Welcome to Icon List', 'icon-list' ) }</h2>
-				<p>
-					{ __(
-						'Make check lists, contact details and feature lists with the WordPress List block. Pick a ready-made design, then type your text right on the page.',
-						'icon-list'
-					) }
-				</p>
-				<div className="doil-welcome__actions">
-					<Button
-						__next40pxDefaultSize
-						variant="primary"
-						href={ data.newPageUrl }
-					>
-						{ __( 'Try it on a new page', 'icon-list' ) }
-					</Button>
-					<span>
-						{ sprintf(
-							/* translators: %s: plugin version number. */
-							__( 'Version %s', 'icon-list' ),
-							data.version
-						) }
-					</span>
-				</div>
-			</section>
-			<div className="doil-columns">
-				<section className="doil-card">
-					<h2>{ __( 'Make a new list', 'icon-list' ) }</h2>
-					<ol>
-						<li>
+			<div className="doil-dashboard">
+				<div className="doil-dashboard__main">
+					<section className="doil-card doil-welcome">
+						<h2>{ __( 'Welcome to Icon List', 'icon-list' ) }</h2>
+						<p>
 							{ __(
-								'Add the Icon List block to a page.',
+								'Make check lists, contact details and feature lists with the WordPress List block. Pick a ready-made design, then type your text right on the page.',
 								'icon-list'
 							) }
-						</li>
-						<li>
-							{ __(
-								'Choose a design, or start blank.',
-								'icon-list'
-							) }
-						</li>
-						<li>
-							{ __(
-								'Type your text. Enter adds the next item.',
-								'icon-list'
-							) }
-						</li>
-						<li>
-							{ __(
-								'Change an item’s icon in its toolbar.',
-								'icon-list'
-							) }
-						</li>
-					</ol>
-				</section>
-				<section className="doil-card">
-					<h2>
-						{ __( 'Add icons to a list you have', 'icon-list' ) }
-					</h2>
-					<ol>
-						<li>
-							{ __(
-								'Select the whole List block, not one item.',
-								'icon-list'
-							) }
-						</li>
-						<li>
-							{ __(
-								'Open “Icon List (DesignOrbital)” in the block settings.',
-								'icon-list'
-							) }
-						</li>
-						<li>{ __( 'Choose an icon.', 'icon-list' ) }</li>
-					</ol>
-				</section>
-			</div>
-			<div className="doil-help-cards">
-				{ HELP.map( ( { href, icon, title, text, link } ) => (
-					<section key={ title } className="doil-card">
-						<h2>
-							<Icon icon={ icon } size={ 24 } />
-							{ title }
-						</h2>
-						<p>{ text }</p>
-						<ExternalLink href={ href }>{ link }</ExternalLink>
+						</p>
+						<div className="doil-welcome__actions">
+							<Button
+								__next40pxDefaultSize
+								variant="primary"
+								href="#/get-started"
+							>
+								{ __( 'Get started', 'icon-list' ) }
+							</Button>
+							<span>
+								{ sprintf(
+									/* translators: %s: plugin version number. */
+									__( 'Version %s', 'icon-list' ),
+									version
+								) }
+							</span>
+						</div>
 					</section>
-				) ) }
+					{ ! hasStarterBlocks && links.starterBlocks && (
+						<section className="doil-card">
+							<h2>{ __( 'More free blocks', 'icon-list' ) }</h2>
+							<p>
+								{ __(
+									'DesignOrbital Starter Blocks adds sliders, counters, a countdown and more.',
+									'icon-list'
+								) }
+							</p>
+							<ExternalLink href={ links.starterBlocks }>
+								{ __( 'See Starter Blocks', 'icon-list' ) }
+							</ExternalLink>
+						</section>
+					) }
+				</div>
+				<HelpCards />
 			</div>
 		</>
 	);

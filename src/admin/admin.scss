@@ -1,6 +1,7 @@
-// Settings → Icon List: the sidebar, then the screens.
+// The admin page: the sidebar, then the screens.
 
-.doil-admin-page {
+// Only while the page is shown: other content can take its place.
+#wpwrap:has(#doil-settings) {
 
 	#wpcontent {
 		padding-inline-start: 0;
@@ -12,6 +13,11 @@
 
 	#wpbody-content {
 		padding-bottom: 0;
+	}
+
+	// WordPress's own notices, above the page.
+	#wpbody-content > .notice {
+		margin: 16px 20px;
 	}
 }
 
@@ -229,9 +235,40 @@
 	gap: 24px;
 }
 
-.doil-columns,
-.doil-help-cards {
-	margin-top: 24px;
+// At most three cards in a row: a fourth column of 26% never fits.
+.doil-blocks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(max(280px, 26%), 100%), 1fr));
+	gap: 24px;
+	max-width: 1400px;
+}
+
+// The Dashboard: the main cards, and help in a column beside them.
+.doil-dashboard {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 24px;
+	align-items: start;
+
+	.doil-help-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.doil-dashboard__main {
+	display: grid;
+	gap: 24px;
+}
+
+@media (max-width: 1200px) {
+
+	.doil-dashboard {
+		grid-template-columns: minmax(0, 1fr);
+
+		.doil-help-cards {
+			grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+		}
+	}
 }
 
 .doil-help-cards h2 {
@@ -243,6 +280,30 @@
 		flex-shrink: 0;
 		color: var(--wp-admin-theme-color, #3858e9);
 		fill: currentcolor;
+	}
+}
+
+.doil-block__head {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	min-height: 26px;
+
+	h2 {
+		margin: 0;
+	}
+}
+
+.doil-block__links {
+	display: flex;
+	flex-shrink: 0;
+	gap: 4px;
+	margin: 0;
+
+	li {
+		margin: 0;
 	}
 }
 

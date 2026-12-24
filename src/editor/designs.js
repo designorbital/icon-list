@@ -100,7 +100,7 @@ export function DesignPlaceholder( { clientId, setAttributes } ) {
 		<div { ...useBlockProps() }>
 			<Placeholder
 				icon={ formatListBullets }
-				label={ __( 'Icon List', 'icon-list' ) }
+				label={ __( 'Icon List (DesignOrbital)', 'icon-list' ) }
 				instructions={ __(
 					'Choose a ready-made design or start blank.',
 					'icon-list'

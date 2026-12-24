@@ -1,6 +1,6 @@
 /**
- * Settings → Icon List: a sidebar with the plugin's screens. A new
- * feature gets its own entry in NAV, once it works.
+ * Settings → Icon List: a sidebar with the plugin's screens. A new feature
+ * gets its own entry in NAV, once it works.
  */
 
 /**
@@ -10,8 +10,10 @@ import { Button } from '@wordpress/components';
 import { createRoot, useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
+	blockDefault,
 	chevronLeft,
 	chevronRight,
+	help,
 	home,
 	Icon,
 	settings,
@@ -20,7 +22,9 @@ import {
 /**
  * Internal dependencies
  */
+import Blocks from './blocks';
 import Dashboard from './dashboard';
+import GetStarted from './get-started';
 import Settings from './settings';
 import './admin.scss';
 
@@ -33,6 +37,23 @@ const NAV = [
 				label: __( 'Dashboard', 'icon-list' ),
 				icon: home,
 				Component: Dashboard,
+			},
+			{
+				id: 'get-started',
+				label: __( 'Get started', 'icon-list' ),
+				icon: help,
+				Component: GetStarted,
+			},
+		],
+	},
+	{
+		heading: __( 'Build', 'icon-list' ),
+		items: [
+			{
+				id: 'blocks',
+				label: __( 'Blocks', 'icon-list' ),
+				icon: blockDefault,
+				Component: Blocks,
 			},
 		],
 	},
@@ -150,7 +171,7 @@ function App() {
 	);
 }
 
-const container = document.getElementById( 'doil-admin' );
+const container = document.getElementById( 'doil-settings' );
 
 if ( container ) {
 	createRoot( container ).render( <App /> );
